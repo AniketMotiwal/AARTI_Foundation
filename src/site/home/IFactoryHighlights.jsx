@@ -17,14 +17,14 @@ const stats = [
 
 const monthOf = (entryId) => reports.find((r) => [...r.trainings, ...r.visits].some((e) => e.id === entryId));
 
-const AchievementCard = ({ h, featured, delay }) => {
+const AchievementCard = ({ h, featured, wide, delay }) => {
   const entry = entryById(h.entry);
   const photo = photosFor(h.entry)[0];
   const report = monthOf(h.entry);
   const to = report && report.id !== latestReport.id ? `${activitiesPage}?month=${report.id}` : activitiesPage;
 
   return (
-    <Reveal delay={delay} className={cx(featured && 'sm:col-span-2 lg:row-span-2')}>
+    <Reveal delay={delay} className={cx(featured && 'sm:col-span-2 lg:row-span-2', wide && 'lg:col-span-2')}>
       <Link
         to={to}
         className={cx(
@@ -122,7 +122,8 @@ const IFactoryHighlights = () => (
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:auto-rows-[15rem] lg:grid-cols-4">
         {highlights.map((h, i) => (
-          <AchievementCard key={h.entry} h={h} featured={i === 0} delay={i * 70} />
+          // With 4 cards the second spans two columns so the 4-column grid has no gap.
+          <AchievementCard key={h.entry} h={h} featured={i === 0} wide={highlights.length === 4 && i === 1} delay={i * 70} />
         ))}
       </div>
     </Container>

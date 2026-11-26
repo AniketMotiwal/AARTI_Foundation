@@ -36,7 +36,7 @@ export const reports = [
     summary: { trainings: 2, visitors: 95, industries: 4, institutes: 3, assessments: 0 },
     achievements: [
       'Hands-on training for 35 participants from Haryana School Shiksha Pariyojna Parishad',
-      'A 10-member delegation from Tata Steel toured the smart factory line',
+      'A delegation from Tata Steel toured the smart factory line',
       'Visit by Prof. (Dr.) Harlal Singh Mali, Head of Mechanical Engineering, MNIT Jaipur',
       'Team from the Army Skilling Centre of Excellence, Raiwala visited the iFactory',
     ],
@@ -282,7 +282,7 @@ export const highlights = [
   },
   {
     entry: 'nov-tata-steel',
-    title: '10-member Tata Steel delegation',
+    title: 'Tata Steel delegation visit',
     name: 'Tata Steel',
     role: 'Industry delegation',
   },
@@ -291,12 +291,6 @@ export const highlights = [
     title: 'Tata Motors leadership visit',
     name: 'Marcel · Kalpesh Thacker',
     role: 'Head – HR and DGM, Tata Motors Ltd.',
-  },
-  {
-    entry: 'aug-iit-guwahati',
-    title: 'IIT Guwahati professors visit',
-    name: 'IIT Guwahati',
-    role: 'Faculty delegation',
   },
 ];
 
