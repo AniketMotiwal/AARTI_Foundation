@@ -140,6 +140,12 @@ const seoRoutes = {
       'iFactory at IIT Roorkee — the Ministry of Heavy Industries funded Smart Factory Emulation Platform at CPM: IoT, data, AI/ML and cybersecurity on a working line, with visits and training for students, industry and defence.',
     keywords: `${cpmKeywords}, iFactory IIT Roorkee, smart factory IIT Roorkee, Industry 4.0 training`,
   },
+  '/cpm/ifactory/activities': {
+    title: 'iFactory Activities & Monthly Reports | Trainings, Visits | CPM IIT Roorkee',
+    description:
+      'Monthly iFactory activity reports from CPM, IIT Roorkee — Industry 4.0 training sessions, industry and institutional visits, maturity assessments and photographs, with upcoming sessions.',
+    keywords: `${cpmKeywords}, iFactory activities, iFactory Network, C4i4, Industry 4.0 training IIT Roorkee, smart factory visit`,
+  },
   '/Rsvc': {
     title: 'RSVC IIT Roorkee | RuTAGe Smart Village Centre | AARTI Foundation',
     description:

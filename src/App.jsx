@@ -33,6 +33,7 @@ const CpmOverview = named(cpmPages, 'CpmOverview');
 const CpmAbout = named(cpmPages, 'CpmAbout');
 const CpmFacilities = named(cpmPages, 'CpmFacilities');
 const CpmIFactory = named(cpmPages, 'CpmIFactory');
+const CpmIFactoryActivities = named(() => import('./site/cpm/IFactoryActivities'), 'CpmIFactoryActivities');
 
 // RSVC microsite
 const rsvcPages = () => import('./site/rsvc/RsvcPages');
@@ -117,6 +118,7 @@ const AppRoutes = () => (
         <Route path="about" element={<CpmAbout />} />
         <Route path="facilities" element={<CpmFacilities />} />
         <Route path="ifactory" element={<CpmIFactory />} />
+        <Route path="ifactory/activities" element={<CpmIFactoryActivities />} />
         {redirectRoutes(cpmRedirects)}
         <Route path="*" element={<NotFound />} />
       </Route>

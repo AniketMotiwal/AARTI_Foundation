@@ -1,6 +1,6 @@
 // Shell configuration for the three websites that share one layout:
 // the AARTI main site and the CPM and RSVC centre microsites.
-import { navigation } from './content';
+import { navigation, officialLinks } from './content';
 
 const centresGroup = navigation.find((n) => n.label === 'Centres');
 
@@ -24,6 +24,7 @@ export const mainSite = {
         { label: 'Contact', to: '/contact' },
       ],
     },
+    { label: 'Important links', children: officialLinks },
   ],
 };
 
@@ -55,7 +56,14 @@ export const cpmSite = {
     },
     { label: 'Focus Areas', to: '/cpm#focus' },
     { label: 'Facilities', to: '/cpm/facilities' },
-    { label: 'iFactory', to: '/cpm/ifactory' },
+    {
+      label: 'iFactory',
+      children: [
+        { label: 'About the iFactory', to: '/cpm/ifactory', note: 'The MHI-funded smart factory line' },
+        { label: 'Activities & reports', to: '/cpm/ifactory/activities', note: 'Monthly trainings, visits and photos' },
+        { label: 'Upcoming sessions', to: '/cpm/ifactory/activities#upcoming' },
+      ],
+    },
   ],
   cta: { label: 'Partner with CPM', to: '/contact' },
   footerIntro:
@@ -68,6 +76,7 @@ export const cpmSite = {
         { label: 'About CPM', to: '/cpm/about' },
         { label: 'Facilities', to: '/cpm/facilities' },
         { label: 'iFactory', to: '/cpm/ifactory' },
+        { label: 'iFactory activities', to: '/cpm/ifactory/activities' },
       ],
     },
     centresGroup,

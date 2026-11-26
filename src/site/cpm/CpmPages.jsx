@@ -5,6 +5,7 @@ import { Button, Container, PageHeader, Reveal, Section, SectionHeading, TextLin
 import { org } from '../content';
 import { visitsFor } from '../visits';
 import VisitsSection from '../VisitsSection';
+import { latestReport, photosFor } from './ifactoryReports';
 import {
   about,
   ifactoryPage,
@@ -65,8 +66,8 @@ const IFactory = () => (
       </div>
       <div className="mt-12 flex flex-wrap gap-3">
         <Button to="/cpm/ifactory">Explore the iFactory</Button>
-        <Button to="/cpm/ifactory#visits" variant="ghostLight">
-          Visits &amp; training
+        <Button to="/cpm/ifactory/activities" variant="ghostLight">
+          Monthly activities
         </Button>
       </div>
     </div>
@@ -125,6 +126,46 @@ const IFactoryHero = () => {
   );
 };
 
+/** Teaser for the latest monthly activity report. */
+const LatestActivity = () => {
+  const r = latestReport;
+  const entries = [...r.trainings, ...r.visits].filter((e) => photosFor(e.id).length > 0).slice(0, 4);
+  const stats = [
+    { label: 'Training sessions', value: r.summary.trainings },
+    { label: 'Visitors', value: r.summary.visitors },
+    { label: 'Industry visits', value: r.summary.industries },
+    { label: 'Institutes', value: r.summary.institutes },
+  ];
+  return (
+    <Section id="activities">
+      <SectionHeading
+        eyebrow={`Latest report · ${r.label}`}
+        title="This month at the iFactory"
+        lead="Trainings, visits and assessments are reported every month — with names, dates and photographs."
+        action={<Button to="/cpm/ifactory/activities" variant="navy">All activities &amp; reports</Button>}
+      />
+      <div className="grid gap-6 lg:grid-cols-12">
+        <dl className="grid grid-cols-2 gap-3 lg:col-span-4">
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-2xl border border-line bg-surface p-5">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{s.label}</dt>
+              <dd className="mt-2 font-display text-4xl font-semibold text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grid grid-cols-2 gap-3 lg:col-span-8">
+          {entries.map((e) => (
+            <a key={e.id} href={`/cpm/ifactory/activities#reports`} className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
+              <img src={photosFor(e.id)[0].src} alt={e.org} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 to-transparent px-4 pb-3 pt-10 text-sm font-semibold text-white">{e.org}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+};
+
 export const CpmIFactory = () => (
   <>
     <IFactoryHero />
@@ -174,6 +215,8 @@ export const CpmIFactory = () => (
         ))}
       </div>
     </Section>
+
+    <LatestActivity />
 
     <VisitsSection
       lab="ifactory"

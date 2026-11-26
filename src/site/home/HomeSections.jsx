@@ -400,7 +400,7 @@ export const Programmes = () => (
 
 /* ---------------------------------------------------------------- */
 
-const Lightbox = ({ items, index, onClose, onStep }) => {
+export const Lightbox = ({ items, index, onClose, onStep }) => {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
