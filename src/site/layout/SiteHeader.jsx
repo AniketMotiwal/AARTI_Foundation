@@ -100,9 +100,25 @@ const UtilityBar = ({ site }) => (
 
 const navItemClass = (active) =>
   cx(
-    'inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors',
+    'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-3.5',
     active ? 'text-brand-700 dark:text-gold-400' : 'text-ink hover:bg-muted'
   );
+
+// Highlighted top-level tab (e.g. iFactory) — gold pill with a live dot.
+const highlightClass = (active) =>
+  cx(
+    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.92rem] font-semibold transition-colors xl:gap-2 xl:px-3.5',
+    active
+      ? 'border-gold-500 bg-gold-500 text-brand-950'
+      : 'border-gold-500/60 bg-gold-50 text-brand-800 hover:bg-gold-100 dark:bg-gold-500/10 dark:text-gold-300 dark:hover:bg-gold-500/20'
+  );
+
+const LiveDot = () => (
+  <span className="relative flex h-2 w-2" aria-hidden>
+    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-500 opacity-75" />
+    <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-600" />
+  </span>
+);
 
 const DesktopDropdown = ({ item, active }) => {
   const [open, setOpen] = useState(false);
@@ -204,8 +220,15 @@ const MobileMenu = ({ site, open, onClose }) => {
           )}
           {site.nav.map((item) =>
             item.to ? (
-              <Link key={item.label} to={item.to} onClick={onClose} className={rowClass}>
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={onClose}
+                className={item.highlight ? 'my-1 flex items-center gap-2.5 rounded-xl border border-gold-500/60 bg-gold-50 px-3 py-3 font-semibold text-brand-800 dark:bg-gold-500/10 dark:text-gold-300' : rowClass}
+              >
+                {item.highlight && <LiveDot />}
                 {item.label}
+                {item.highlight && <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-gold-700 dark:text-gold-400">Activities</span>}
               </Link>
             ) : (
               <div key={item.label}>
@@ -287,7 +310,12 @@ const SiteHeader = ({ site }) => {
               item.children ? (
                 <DesktopDropdown key={item.label} item={item} active={isGroupActive(item, pathname)} />
               ) : (
-                <Link key={item.label} to={item.to} className={navItemClass(isGroupActive(item, pathname))}>
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className={item.highlight ? highlightClass(isGroupActive(item, pathname)) : navItemClass(isGroupActive(item, pathname))}
+                >
+                  {item.highlight && <LiveDot />}
                   {item.label}
                 </Link>
               )

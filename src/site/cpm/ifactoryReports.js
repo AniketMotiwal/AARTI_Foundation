@@ -192,7 +192,7 @@ export const reports = [
     short: 'Aug–Sep 2026',
     summary: { trainings: 1, visitors: 62, industries: 5, institutes: 2, assessments: 0 },
     achievements: [
-      'Visit by the CEO of Hero MotoCorp',
+      'Visit by Mr. Harshavardhan Chitale, Chief Executive Officer, Hero MotoCorp',
       'Visit by the Director of Omron India',
       'Visit by professors from IIT Guwahati',
     ],
@@ -221,7 +221,7 @@ export const reports = [
         id: 'aug-iit-guwahati',
         date: '2026-08-25',
         org: 'IIT Guwahati',
-        people: ['Faculty delegation'],
+        people: ['Professors, IIT Guwahati'],
         participants: 2,
         sector: 'Academia',
         drive: drive('1ENoGc48wAybkaunkDNnLnm_HkN8vVwnh'),
@@ -230,7 +230,7 @@ export const reports = [
         id: 'sep-hero-motocorp',
         date: '2026-09-20',
         org: 'Hero MotoCorp',
-        people: ['Chief Executive Officer'],
+        people: ['Mr. Harshavardhan Chitale — Chief Executive Officer'],
         participants: 1,
         sector: 'Industry',
         drive: drive('1fb-WS1AtXWVh9zsv1-Qy7HRUp9kFg4ER'),
@@ -265,6 +265,41 @@ export const reports = [
   },
 ];
 
+// Key achievements featured on the AARTI home page (first one is shown large).
+// `entry` is the id of a training/visit above — its photos and date are used.
+export const highlights = [
+  {
+    entry: 'sep-hero-motocorp',
+    title: 'Hero MotoCorp’s CEO at the iFactory',
+    name: 'Mr. Harshavardhan Chitale',
+    role: 'Chief Executive Officer, Hero MotoCorp',
+  },
+  {
+    entry: 'sep-omron',
+    title: 'Omron India leadership visit',
+    name: 'Director, Omron India',
+    role: 'with the Omron team',
+  },
+  {
+    entry: 'nov-tata-steel',
+    title: '10-member Tata Steel delegation',
+    name: 'Tata Steel',
+    role: 'Industry delegation',
+  },
+  {
+    entry: 'oct-tata-motors',
+    title: 'Tata Motors leadership visit',
+    name: 'Marcel · Kalpesh Thacker',
+    role: 'Head – HR and DGM, Tata Motors Ltd.',
+  },
+  {
+    entry: 'aug-iit-guwahati',
+    title: 'IIT Guwahati professors visit',
+    name: 'IIT Guwahati',
+    role: 'Faculty delegation',
+  },
+];
+
 // Planned trainings, events, visits and maturity assessments.
 // e.g. { id: 'dec-xyz', date: '2026-12-10', type: 'Training', title: 'Industry 4.0 training — XYZ College', participants: 30 }
 export const upcoming = [];
@@ -281,3 +316,9 @@ export const totals = reports.reduce(
 );
 
 export const latestReport = reports[0];
+
+const allEntries = reports.flatMap((r) => [...r.trainings, ...r.visits]);
+export const entryById = (id) => allEntries.find((e) => e.id === id);
+
+// Every organisation that has trained at or visited the iFactory, newest first, without repeats.
+export const organisations = [...new Set(allEntries.map((e) => e.org))];

@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from '../home/Hero';
 import VisitsSection from '../VisitsSection';
+import IFactoryHighlights from '../home/IFactoryHighlights';
 import {
   CallToAction,
   Centres,
@@ -22,6 +23,7 @@ const Home = () => (
     <FocusAreas />
     <Centres />
     <Highlights />
+    <IFactoryHighlights />
     <Journey />
     <Technologies />
     <IndustrialRD />

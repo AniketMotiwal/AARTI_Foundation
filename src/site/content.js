@@ -128,6 +128,7 @@ export const navigation = [
     ],
   },
   { label: 'Projects', to: '/projects' },
+  { label: 'iFactory', to: '/cpm/ifactory/activities', highlight: true },
   {
     label: 'Opportunities',
     children: [
