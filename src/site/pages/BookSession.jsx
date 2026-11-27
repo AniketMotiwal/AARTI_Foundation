@@ -28,7 +28,7 @@ const orgTypes = [
 ];
 
 const sessionTypes = [
-  { id: 'training', label: 'Training', icon: FiBookOpen, text: 'Hands-on, instructor-led training in the lab of your choice.' },
+  { id: 'training', label: 'Training', icon: FiBookOpen, text: 'Hands-on, instructor-led training in one, two or all three labs.' },
   { id: 'visit', label: 'Visit', icon: FiMapPin, text: 'Guided tour covering all three labs, with live demonstrations.' },
 ];
 
@@ -36,18 +36,21 @@ const labs = [
   {
     id: 'automation',
     label: 'Industrial Automation Lab',
+    short: 'Industrial Automation',
     icon: FiSettings,
     keywords: ['PLC', 'SCADA', 'HMI', 'Sensors & Drives'],
   },
   {
     id: 'ifactory',
     label: 'Intelligent Factory (iFactory)',
+    short: 'iFactory',
     icon: FiCpu,
     keywords: ['Cobots', 'MES', 'Industrial IoT', 'Digital Twin'],
   },
   {
     id: 'ev',
     label: 'Electric Vehicle Lab',
+    short: 'EV Lab',
     icon: FiZap,
     keywords: ['Battery Packs', 'BMS', 'Powertrain', 'Charging'],
   },
@@ -60,7 +63,10 @@ const tickerWords = [
   'MES', 'Digital Twin', 'Industry 4.0', 'Electric Vehicles', 'Battery Packs', 'BMS', 'EV Powertrain', 'Charging Infrastructure',
 ];
 
-const labName = (id) => labs.find((l) => l.id === id)?.label;
+// Selected lab ids, kept in the order the labs are listed.
+const orderLabs = (ids) => labs.filter((l) => ids.includes(l.id));
+const labsText = (ids) => (ids.length === labs.length ? ALL_LABS : orderLabs(ids).map((l) => l.label).join(' + '));
+const labsShort = (ids) => (ids.length === labs.length ? 'All three labs' : orderLabs(ids).map((l) => l.short).join(' + '));
 const ALL_LABS = 'All three labs — Industrial Automation, iFactory & EV Lab';
 
 /* ------------------------------------------------------------------ */
@@ -84,7 +90,7 @@ const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fa
 const initialForm = (params) => ({
   orgType: orgTypes[0].id,
   sessionType: pick(params.get('type'), ['training', 'visit'], 'training'),
-  lab: pick(params.get('lab'), labs.map((l) => l.id), ''),
+  labs: params.get('lab') && labs.some((l) => l.id === params.get('lab')) ? [params.get('lab')] : [],
   orgName: '',
   name: '',
   designation: '',
@@ -99,15 +105,15 @@ const initialForm = (params) => ({
 /* Building blocks                                                     */
 /* ------------------------------------------------------------------ */
 
-const Step = ({ n, title, hint, children, className }) => (
-  <fieldset className={cx('border-t border-line pt-8 first:border-t-0 first:pt-0', className)}>
+const Step = ({ n, title, hint, children, first = false }) => (
+  <fieldset className={cx('min-w-0', !first && 'border-t border-line pt-7 sm:pt-8')}>
     <legend className="sr-only">{title}</legend>
-    <div className="mb-5 flex items-start gap-4">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-semibold text-white dark:bg-gold-500 dark:text-brand-950">
+    <div className="mb-4 flex items-start gap-3 sm:mb-5 sm:gap-4">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-semibold text-white dark:bg-gold-500 dark:text-brand-950 sm:h-9 sm:w-9">
         {n}
       </span>
-      <div>
-        <h3 className="font-display text-xl font-semibold text-ink">{title}</h3>
+      <div className="min-w-0 pt-0.5 sm:pt-0">
+        <h3 className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">{title}</h3>
         {hint && <p className="mt-0.5 text-sm text-ink-soft">{hint}</p>}
       </div>
     </div>
@@ -115,13 +121,13 @@ const Step = ({ n, title, hint, children, className }) => (
   </fieldset>
 );
 
-const ChoiceCard = ({ selected, onClick, icon: Icon, title, text, children }) => (
+const ChoiceCard = ({ selected, onClick, icon: Icon, title, text, children, multi = false }) => (
   <button
     type="button"
     onClick={onClick}
     aria-pressed={selected}
     className={cx(
-      'relative flex h-full w-full flex-col items-start rounded-2xl border p-5 text-left transition-all',
+      'relative grid h-full w-full grid-cols-[auto_1fr] items-start gap-x-4 rounded-2xl border p-4 pr-10 text-left transition-all sm:flex sm:flex-col sm:p-5 sm:pr-5',
       selected
         ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-600/20 dark:border-gold-400 dark:bg-gold-500/10 dark:ring-gold-400/20'
         : 'border-line bg-page hover:border-brand-300 hover:bg-muted'
@@ -129,18 +135,19 @@ const ChoiceCard = ({ selected, onClick, icon: Icon, title, text, children }) =>
   >
     <span
       className={cx(
-        'flex h-11 w-11 items-center justify-center rounded-xl transition-colors',
+        'row-span-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors',
         selected ? 'bg-brand-700 text-white dark:bg-gold-500 dark:text-brand-950' : 'bg-muted text-brand-700 dark:text-gold-400'
       )}
     >
       <Icon className="h-5 w-5" aria-hidden />
     </span>
-    <span className="mt-4 block pr-6 font-semibold text-ink">{title}</span>
-    {text && <span className="mt-1 block text-sm leading-snug text-ink-soft">{text}</span>}
+    <span className="block self-center font-semibold leading-snug text-ink sm:mt-4 sm:self-auto sm:pr-6">{title}</span>
+    {text && <span className="col-start-2 mt-1 block text-sm leading-snug text-ink-soft">{text}</span>}
     {children}
     <span
       className={cx(
-        'absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border transition-colors',
+        'absolute right-4 top-4 flex h-5 w-5 items-center justify-center border transition-colors',
+        multi ? 'rounded-md' : 'rounded-full',
         selected ? 'border-brand-700 bg-brand-700 text-white dark:border-gold-500 dark:bg-gold-500 dark:text-brand-950' : 'border-line'
       )}
       aria-hidden
@@ -173,17 +180,17 @@ const Hero = () => (
     />
     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px]" aria-hidden />
 
-    <Container className="relative py-14 sm:py-20">
+    <Container className="relative py-12 sm:py-16 lg:py-20">
       <p className="eyebrow mb-5 animate-fade-in !text-gold-400">Book a session · AARTI Foundation, IIT Roorkee</p>
-      <h1 className="max-w-4xl animate-fade-in font-display text-4xl font-semibold leading-[1.08] tracking-tight [animation-delay:80ms] sm:text-5xl lg:text-6xl">
+      <h1 className="max-w-4xl animate-fade-in font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight [animation-delay:80ms] sm:text-5xl lg:text-6xl">
         Book a <span className="text-gold-400">training</span> or <span className="text-sky-brand">visit</span> at our labs.
       </h1>
       <p className="mt-6 max-w-2xl animate-fade-in text-base leading-relaxed text-white/80 [animation-delay:160ms] sm:text-lg">
         Open to educational institutions and industry partners. Train hands-on in one of our three labs, or visit all of them on a guided tour.
       </p>
-      <div className="mt-8 grid max-w-3xl animate-fade-in gap-3 [animation-delay:240ms] sm:grid-cols-3">
+      <div className="mt-8 grid max-w-4xl animate-fade-in gap-3 [animation-delay:240ms] sm:grid-cols-3">
         {labs.map((l, i) => (
-          <div key={l.id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
+          <div key={l.id} className="flex min-h-[3.5rem] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
             <l.icon className={cx('h-5 w-5 shrink-0', i === 2 ? 'text-sky-brand' : 'text-gold-400')} aria-hidden />
             <span className="text-sm font-semibold leading-tight">{l.label}</span>
           </div>
@@ -221,8 +228,17 @@ const BookingForm = () => {
 
   const isTraining = form.sessionType === 'training';
   const typeLabel = isTraining ? 'Training' : 'Visit';
-  const labText = isTraining ? labName(form.lab) : ALL_LABS;
-  const needsLab = isTraining && !form.lab;
+  const labText = isTraining ? labsText(form.labs) : ALL_LABS;
+  const needsLab = isTraining && form.labs.length === 0;
+  const allSelected = form.labs.length === labs.length;
+  const toggleLab = (id) => {
+    setForm((f) => ({ ...f, labs: f.labs.includes(id) ? f.labs.filter((x) => x !== id) : [...f.labs, id] }));
+    setStatus({ state: 'idle', note: '' });
+  };
+  const toggleAll = () => {
+    setForm((f) => ({ ...f, labs: f.labs.length === labs.length ? [] : labs.map((l) => l.id) }));
+    setStatus({ state: 'idle', note: '' });
+  };
 
   // Delivered to org.contactFormEmail through FormSubmit — same inbox as the Contact page.
   // Keys are human-readable because FormSubmit's "table" template prints them as row labels.
@@ -235,10 +251,10 @@ const BookingForm = () => {
       return;
     }
     setStatus({ state: 'sending', note: '' });
-    const shortLab = isTraining ? labName(form.lab) : 'All three labs';
+    const shortLab = isTraining ? labsShort(form.labs) : 'All three labs';
     const payload = {
       'Request type': `${typeLabel} session`,
-      [isTraining ? 'Training lab' : 'Labs to visit']: labText,
+      [isTraining ? (form.labs.length > 1 ? `Training labs (${form.labs.length})` : 'Training lab') : 'Labs to visit']: labText,
       'Organisation type': form.orgType,
       'Organisation name': form.orgName,
       'Contact person': form.name,
@@ -296,10 +312,18 @@ const BookingForm = () => {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-8 rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-10">
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-
-      <Step n="1" title="Who are you?" hint="Are you from an educational institution or an industry partner?">
+    <form onSubmit={submit} className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-muted/60 px-5 py-5 sm:px-10">
+        <div>
+          <h2 className="font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">Booking form</h2>
+          <p className="mt-0.5 text-sm text-ink-soft">Takes about 2 minutes · 4 quick steps</p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden /> Free for institutions &amp; partners
+        </span>
+      </div>
+      <div className="space-y-7 p-5 sm:space-y-8 sm:p-10">
+      <Step first n="1" title="Who are you?" hint="Are you from an educational institution or an industry partner?">
         <div className="grid gap-3 sm:grid-cols-2">
           {orgTypes.map((o) => (
             <ChoiceCard key={o.id} selected={form.orgType === o.id} onClick={() => set('orgType', o.id)} icon={o.icon} title={o.id} text={o.text} />
@@ -316,11 +340,30 @@ const BookingForm = () => {
       </Step>
 
       {isTraining ? (
-        <Step n="3" title="Which lab do you want training in?" hint="Choose one lab for your training programme.">
-          <div id="step-lab" className="grid gap-3 sm:grid-cols-3">
+        <Step n="3" title="Which labs do you want training in?" hint="Select one, two or all three labs.">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-sm font-medium text-ink-soft">
+              {form.labs.length === 0 ? 'No lab selected yet' : `${form.labs.length} of ${labs.length} labs selected`}
+            </span>
+            <button
+              type="button"
+              onClick={toggleAll}
+              aria-pressed={allSelected}
+              className={cx(
+                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors',
+                allSelected
+                  ? 'border-brand-700 bg-brand-700 text-white dark:border-gold-500 dark:bg-gold-500 dark:text-brand-950'
+                  : 'border-line bg-page text-ink hover:border-brand-300 hover:bg-muted'
+              )}
+            >
+              {allSelected ? <FiCheck className="h-4 w-4" aria-hidden /> : null}
+              {allSelected ? 'All three selected' : 'Select all three'}
+            </button>
+          </div>
+          <div id="step-lab" className="grid scroll-mt-32 gap-3 md:grid-cols-3">
             {labs.map((l) => (
-              <ChoiceCard key={l.id} selected={form.lab === l.id} onClick={() => { set('lab', l.id); setStatus({ state: 'idle', note: '' }); }} icon={l.icon} title={l.label}>
-                <span className="mt-3 flex flex-wrap gap-1.5">
+              <ChoiceCard key={l.id} multi selected={form.labs.includes(l.id)} onClick={() => toggleLab(l.id)} icon={l.icon} title={l.label}>
+                <span className="col-start-2 mt-3 flex flex-wrap gap-1.5">
                   {l.keywords.map((k) => (
                     <span key={k} className="rounded-full bg-surface px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-brand-700 ring-1 ring-line dark:text-gold-300">
                       {k}
@@ -332,13 +375,13 @@ const BookingForm = () => {
           </div>
           {status.state === 'error' && status.note === 'lab' && (
             <p role="alert" className="mt-3 text-sm font-medium text-rose-700 dark:text-rose-300">
-              Please choose a lab for your training.
+              Please select at least one lab for your training.
             </p>
           )}
         </Step>
       ) : (
         <Step n="3" title="Your visit covers all three labs">
-          <div className="flex flex-col gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-5 dark:border-gold-400/30 dark:bg-gold-500/10 sm:flex-row sm:items-center sm:gap-6">
+          <div className="grid gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-5 dark:border-gold-400/30 dark:bg-gold-500/10 md:grid-cols-3">
             {labs.map((l) => (
               <span key={l.id} className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <FiCheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden />
@@ -425,7 +468,7 @@ const BookingForm = () => {
         <button
           type="submit"
           disabled={status.state === 'sending'}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-[0.95rem] font-semibold text-brand-950 shadow-sm transition-colors hover:bg-gold-400 disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 sm:w-auto text-[0.95rem] font-semibold text-brand-950 shadow-sm transition-colors hover:bg-gold-400 disabled:cursor-wait disabled:opacity-70"
         >
           {status.state === 'sending' ? (
             <>
@@ -438,6 +481,8 @@ const BookingForm = () => {
           )}
         </button>
       </div>
+      </div>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
     </form>
   );
 };
@@ -449,12 +494,12 @@ const BookingForm = () => {
 const BookSession = () => (
   <>
     <Hero />
-    <Section id="book" className="scroll-mt-24">
+    <Section id="book" className="scroll-mt-24 !py-10 sm:!py-16 lg:!py-20">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <BookingForm />
         </div>
-        <aside className="space-y-5 lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+        <aside className="grid gap-5 sm:grid-cols-2 lg:sticky lg:top-28 lg:col-span-4 lg:grid-cols-1 lg:self-start">
           <div className="rounded-3xl bg-brand-950 p-6 text-white shadow-lift">
             <p className="eyebrow mb-4 !text-gold-400">What happens next</p>
             <ol className="space-y-4">
