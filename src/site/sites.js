@@ -58,9 +58,9 @@ export const cpmSite = {
     { label: 'Focus Areas', to: '/cpm#focus' },
     { label: 'Facilities', to: '/cpm/facilities' },
     {
-      label: 'iFactory',
+      label: 'Intelligent Factory',
       children: [
-        { label: 'About the iFactory', to: '/cpm/ifactory', note: 'Intelligent Factory — the MHI-funded smart factory line' },
+        { label: 'About the Intelligent Factory', to: '/cpm/ifactory', note: 'The MHI-funded smart factory line (iFactory)' },
         { label: 'Activities & reports', to: '/cpm/ifactory/activities', note: 'Monthly trainings, visits and photos' },
         { label: 'Upcoming sessions', to: '/cpm/ifactory/activities#upcoming' },
         { label: 'Book training / visit', to: '/book-session?lab=ifactory', note: 'Request a session for your group' },
@@ -68,7 +68,7 @@ export const cpmSite = {
     },
     { label: 'Industrial Automation', to: '/cpm/industrial-automation' },
   ],
-  cta: { label: 'Book a session', to: '/book-session?lab=ifactory' },
+  cta: { label: 'Book a session', short: 'Book now', to: '/book-session?lab=ifactory' },
   footerIntro:
     'The Centre for Precision Manufacturing at IIT Roorkee — established under the AARTI Foundation in collaboration with the University of Akron, USA, and home to the MHI-funded Smart Factory Emulation Platform.',
   footerColumns: [
@@ -78,8 +78,8 @@ export const cpmSite = {
         { label: 'Overview', to: '/cpm' },
         { label: 'About CPM', to: '/cpm/about' },
         { label: 'Facilities', to: '/cpm/facilities' },
-        { label: 'iFactory', to: '/cpm/ifactory' },
-        { label: 'iFactory activities', to: '/cpm/ifactory/activities' },
+        { label: 'Intelligent Factory', to: '/cpm/ifactory' },
+        { label: 'Intelligent Factory activities', to: '/cpm/ifactory/activities' },
         { label: 'Industrial Automation Lab', to: '/cpm/industrial-automation' },
       ],
     },

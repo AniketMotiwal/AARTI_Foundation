@@ -19,8 +19,11 @@ const isCurrent = (to, pathname) => {
   return !hash && path === (pathname.toLowerCase().replace(/\/$/, '') || '/');
 };
 
+// Dropdowns hold either a flat `children` list or titled `groups` (e.g. Facilities).
+const childrenOf = (item) => (item.groups ? item.groups.flatMap((g) => g.children) : item.children || []);
+
 const isGroupActive = (item, pathname) =>
-  item.to ? isCurrent(item.to, pathname) : item.children.some((c) => isCurrent(c.to, pathname));
+  item.to ? isCurrent(item.to, pathname) : childrenOf(item).some((c) => isCurrent(c.to, pathname));
 
 export const ThemeToggle = ({ className }) => {
   const { darkMode, toggleDarkMode } = useDarkMode();
@@ -144,17 +147,42 @@ const DesktopDropdown = ({ item, active }) => {
   };
 
   return (
-    <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className={navItemClass(active)}>
+    <div ref={ref} className={item.groups ? undefined : 'relative'} onMouseEnter={enter} onMouseLeave={leave}>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className={item.highlight ? highlightClass(active) : navItemClass(active)}>
+        {item.highlight && <LiveDot />}
         {item.label}
         <FiChevronDown className={cx('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
       <div
         className={cx(
-          'absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 transition duration-150',
+          'absolute left-1/2 z-50 -translate-x-1/2 transition duration-150',
+          // Grouped menus are centred on the header bar; the top padding bridges the gap below the button.
+          item.groups ? 'top-[calc(100%-1.75rem)] w-[min(54rem,calc(100vw-2rem))] pt-9' : 'top-full w-80 pt-3',
           open ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0'
         )}
       >
+        {item.groups ? (
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-line bg-surface p-3 shadow-lift">
+            {item.groups.map((g) => (
+              <div key={g.title} className="rounded-xl bg-muted/60 p-2">
+                <Link to={g.to} className="block rounded-lg px-3 pb-2 pt-2 transition-colors hover:bg-surface">
+                  <span className="block text-[0.7rem] font-bold uppercase tracking-[0.12em] text-gold-700 dark:text-gold-400">{g.kicker}</span>
+                  <span className="mt-0.5 block font-display text-[1.05rem] font-semibold leading-snug text-ink">{g.title}</span>
+                  {g.note && <span className="mt-1 block text-[0.78rem] leading-snug text-ink-soft">{g.note}</span>}
+                </Link>
+                <ul className="mt-1 border-t border-line pt-1">
+                  {g.children.map((c) => (
+                    <li key={c.to}>
+                      <Link to={c.to} className="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface hover:text-brand-700 dark:hover:text-gold-400">
+                        {c.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
         <ul className="rounded-2xl border border-line bg-surface p-2 shadow-lift">
           {item.children.map((c) => (
             <li key={c.to}>
@@ -165,6 +193,7 @@ const DesktopDropdown = ({ item, active }) => {
             </li>
           ))}
         </ul>
+        )}
       </div>
     </div>
   );
@@ -231,12 +260,36 @@ const MobileMenu = ({ site, open, onClose }) => {
                   type="button"
                   onClick={() => setExpanded((e) => (e === item.label ? null : item.label))}
                   aria-expanded={expanded === item.label}
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-3 font-medium text-ink hover:bg-muted"
+                  className={cx(
+                    'flex w-full items-center justify-between rounded-xl px-3 py-3 text-ink hover:bg-muted',
+                    item.highlight ? 'my-1 border border-gold-500/60 bg-gold-50 font-semibold text-brand-800 dark:bg-gold-500/10 dark:text-gold-300' : 'font-medium'
+                  )}
                 >
-                  {item.label}
+                  <span className="flex items-center gap-2.5">
+                    {item.highlight && <LiveDot />}
+                    {item.label}
+                  </span>
                   <FiChevronDown className={cx('h-4 w-4 transition-transform', expanded === item.label && 'rotate-180')} />
                 </button>
-                {expanded === item.label && (
+                {expanded === item.label && item.groups && (
+                  <div className="mb-2 ml-3 space-y-3 border-l border-line pl-3">
+                    {item.groups.map((g) => (
+                      <div key={g.title}>
+                        <p className="px-3 pt-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-gold-700 dark:text-gold-400">{g.title}</p>
+                        <ul>
+                          {g.children.map((c) => (
+                            <li key={c.to}>
+                              <Link to={c.to} onClick={onClose} className="block rounded-lg px-3 py-2 text-[0.95rem] text-ink-soft hover:bg-muted hover:text-ink">
+                                {c.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {expanded === item.label && !item.groups && (
                   <ul className="mb-2 ml-3 border-l border-line pl-3">
                     {item.children.map((c) => (
                       <li key={c.to}>
@@ -297,12 +350,12 @@ const SiteHeader = ({ site }) => {
           scrolled ? 'border-line bg-surface/90 shadow-card backdrop-blur-md' : 'border-transparent bg-surface'
         )}
       >
-        <Container className="flex h-[4.25rem] items-center justify-between gap-4 sm:h-20 lg:h-[5.5rem]">
+        <Container className="relative flex h-[4.25rem] items-center justify-between gap-4 sm:h-20 lg:h-[5.5rem]">
           <BrandLockup brand={site.brand} collapseLg />
 
           <nav aria-label="Main" className="hidden items-center lg:flex">
             {site.nav.map((item) =>
-              item.children ? (
+              item.children || item.groups ? (
                 <DesktopDropdown key={item.label} item={item} active={isGroupActive(item, pathname)} />
               ) : (
                 <Link

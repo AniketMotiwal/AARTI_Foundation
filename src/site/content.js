@@ -119,14 +119,6 @@ export const navigation = [
     ],
   },
   {
-    label: 'Multiskilling Lab',
-    children: [
-      { label: 'EV Lab', to: '/ev-lab', note: 'Electric Vehicle Multiskilling Lab' },
-      { label: 'Facilities', to: '/ev-lab#facilities', note: 'Battery, powertrain, charging and simulation set-ups' },
-      { label: 'Book EV training / visit', to: '/book-session?lab=ev', note: 'Request a session for your group' },
-    ],
-  },
-  {
     label: 'Focus Areas',
     children: [
       { label: 'E-Mobility', to: '/focus/e-mobility' },
@@ -136,8 +128,46 @@ export const navigation = [
       { label: 'Networking', to: '/focus/networking' },
     ],
   },
-  { label: 'iFactory', to: '/cpm/ifactory/activities', highlight: true, note: 'Intelligent Factory', badge: 'Activities' },
-  { label: 'Industrial Automation', to: '/cpm/industrial-automation', highlight: true, note: 'OMRON lab', badge: 'Lab', noDot: true },
+  {
+    label: 'Facilities',
+    highlight: true,
+    groups: [
+      {
+        kicker: 'CPM · MHI-funded',
+        title: 'Intelligent Factory Facilities',
+        note: 'Smart Factory Emulation Platform — a working Industry 4.0 line',
+        to: '/cpm/ifactory',
+        children: [
+          { label: 'About the Intelligent Factory', to: '/cpm/ifactory' },
+          { label: 'Activities & monthly reports', to: '/cpm/ifactory/activities' },
+          { label: 'Upcoming sessions', to: '/cpm/ifactory/activities#upcoming' },
+          { label: 'Book training / visit', to: '/book-session?lab=ifactory' },
+        ],
+      },
+      {
+        kicker: 'CPM · OMRON',
+        title: 'Industrial Automation Facilities',
+        note: 'PLC, SCADA & HMI, sensors, drives and networking',
+        to: '/cpm/industrial-automation',
+        children: [
+          { label: 'About the lab', to: '/cpm/industrial-automation' },
+          { label: 'Training topics', to: '/cpm/industrial-automation#topics' },
+          { label: 'Book training / visit', to: '/book-session?lab=automation' },
+        ],
+      },
+      {
+        kicker: 'Multiskilling · ICICI',
+        title: 'Electric Vehicle Facilities',
+        note: 'EV Multiskilling Lab — batteries, powertrain, charging',
+        to: '/ev-lab',
+        children: [
+          { label: 'About the EV Lab', to: '/ev-lab' },
+          { label: 'Lab equipment', to: '/ev-lab#facilities' },
+          { label: 'Book training / visit', to: '/book-session?lab=ev' },
+        ],
+      },
+    ],
+  },
   {
     label: 'Opportunities',
     children: [

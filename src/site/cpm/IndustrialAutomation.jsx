@@ -76,7 +76,7 @@ export const CpmIndustrialAutomation = () => (
       <div className="h-1 bg-gradient-to-r from-gold-500 via-gold-400 to-sky-brand" aria-hidden />
     </section>
 
-    <Section>
+    <Section id="topics" className="scroll-mt-24">
       <SectionHeading
         eyebrow="What you learn"
         title="From a single sensor to a connected cell."
