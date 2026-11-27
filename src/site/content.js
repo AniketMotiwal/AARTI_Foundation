@@ -133,9 +133,9 @@ export const navigation = [
     highlight: true,
     groups: [
       {
-        kicker: 'CPM · MHI-funded',
-        title: 'Intelligent Factory Facilities',
-        note: 'Smart Factory Emulation Platform — a working Industry 4.0 line',
+        kicker: 'Facilities · CPM',
+        title: 'Intelligent Factory',
+        note: 'MHI-funded smart factory line for Industry 4.0',
         to: '/cpm/ifactory',
         children: [
           { label: 'About the Intelligent Factory', to: '/cpm/ifactory' },
@@ -145,8 +145,8 @@ export const navigation = [
         ],
       },
       {
-        kicker: 'CPM · OMRON',
-        title: 'Industrial Automation Facilities',
+        kicker: 'Facilities · OMRON',
+        title: 'Industrial Automation',
         note: 'PLC, SCADA & HMI, sensors, drives and networking',
         to: '/cpm/industrial-automation',
         children: [
@@ -156,9 +156,9 @@ export const navigation = [
         ],
       },
       {
-        kicker: 'Multiskilling · ICICI',
-        title: 'Electric Vehicle Facilities',
-        note: 'EV Multiskilling Lab — batteries, powertrain, charging',
+        kicker: 'Facilities · ICICI',
+        title: 'Electric Vehicle',
+        note: 'EV Multiskilling Lab: batteries, powertrain, charging',
         to: '/ev-lab',
         children: [
           { label: 'About the EV Lab', to: '/ev-lab' },

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { FiArrowLeft, FiChevronDown, FiMail, FiMenu, FiMoon, FiPhone, FiSun, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiCalendar, FiChevronDown, FiCpu, FiMail, FiMenu, FiMoon, FiPhone, FiSettings, FiSun, FiX, FiZap } from 'react-icons/fi';
 import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { useDarkMode } from '../../context/DarkModeContext';
 import { org } from '../content';
@@ -54,7 +54,7 @@ export const BrandLockup = ({ brand, invert = false, compact = false, collapseLg
         <span className={cx('block whitespace-nowrap font-display text-base font-semibold tracking-tight min-[400px]:text-lg sm:text-xl', invert ? 'text-white' : 'text-ink')}>
           {brand.title}
         </span>
-        <span className={cx('block truncate text-[0.66rem] font-medium uppercase tracking-[0.12em] sm:text-[0.7rem]', invert ? 'text-white/60' : 'text-ink-soft')}>
+        <span className={cx('block truncate text-[0.66rem] font-medium uppercase tracking-[0.12em] sm:text-[0.7rem] xl:tracking-[0.06em]', invert ? 'text-white/60' : 'text-ink-soft')}>
           {brand.subtitle}
         </span>
       </span>
@@ -118,6 +118,24 @@ const LiveDot = () => (
   </span>
 );
 
+// One colour per Facilities column: Intelligent Factory, Industrial Automation, Electric Vehicle.
+const groupAccents = [
+  { Icon: FiCpu, bar: 'from-gold-500 via-gold-400 to-amber-300', chip: 'bg-gold-500 text-brand-950', kicker: 'text-gold-700 dark:text-gold-400', hover: 'hover:text-gold-700 dark:hover:text-gold-400', book: 'bg-gold-500 text-brand-950 hover:bg-gold-400' },
+  { Icon: FiSettings, bar: 'from-sky-brand via-cyan-400 to-blue-500', chip: 'bg-sky-brand text-brand-950', kicker: 'text-sky-700 dark:text-sky-300', hover: 'hover:text-sky-700 dark:hover:text-sky-300', book: 'bg-sky-brand text-brand-950 hover:bg-cyan-300' },
+  { Icon: FiZap, bar: 'from-emerald-500 via-emerald-400 to-lime-300', chip: 'bg-emerald-500 text-white', kicker: 'text-emerald-700 dark:text-emerald-300', hover: 'hover:text-emerald-700 dark:hover:text-emerald-300', book: 'bg-emerald-500 text-white hover:bg-emerald-400' },
+];
+
+// Rotating rainbow border for highlighted tabs; stops for reduced-motion users.
+const RunningBorder = ({ children, className }) => (
+  <span className={cx('relative inline-flex overflow-hidden rounded-full p-[2px] shadow-[0_0_18px_-4px_rgba(240,175,0,0.55)]', className)}>
+    <span
+      aria-hidden
+      className="absolute inset-[-250%] animate-spin bg-[conic-gradient(from_0deg,#F0AF00,#12CDF4,#8B5CF6,#EC4899,#10B981,#F0AF00)] [animation-duration:3.2s] motion-reduce:animate-none"
+    />
+    {children}
+  </span>
+);
+
 const DesktopDropdown = ({ item, active }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -148,11 +166,28 @@ const DesktopDropdown = ({ item, active }) => {
 
   return (
     <div ref={ref} className={item.groups ? undefined : 'relative'} onMouseEnter={enter} onMouseLeave={leave}>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className={item.highlight ? highlightClass(active) : navItemClass(active)}>
-        {item.highlight && <LiveDot />}
-        {item.label}
-        <FiChevronDown className={cx('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
-      </button>
+      {item.highlight ? (
+        <RunningBorder>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            className={cx(
+              'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-[0.45rem] text-[0.9rem] font-semibold transition-colors xl:text-[0.86rem]',
+              active || open ? 'bg-gold-500 text-brand-950' : 'bg-gold-50 text-brand-800 hover:bg-gold-100 dark:bg-brand-950 dark:text-gold-300 dark:hover:bg-brand-900'
+            )}
+          >
+            <LiveDot />
+            {item.label}
+            <FiChevronDown className={cx('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
+          </button>
+        </RunningBorder>
+      ) : (
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className={navItemClass(active)}>
+          {item.label}
+          <FiChevronDown className={cx('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
+        </button>
+      )}
       <div
         className={cx(
           'absolute left-1/2 z-50 -translate-x-1/2 transition duration-150',
@@ -162,25 +197,49 @@ const DesktopDropdown = ({ item, active }) => {
         )}
       >
         {item.groups ? (
-          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-line bg-surface p-3 shadow-lift">
-            {item.groups.map((g) => (
-              <div key={g.title} className="rounded-xl bg-muted/60 p-2">
-                <Link to={g.to} className="block rounded-lg px-3 pb-2 pt-2 transition-colors hover:bg-surface">
-                  <span className="block text-[0.7rem] font-bold uppercase tracking-[0.12em] text-gold-700 dark:text-gold-400">{g.kicker}</span>
-                  <span className="mt-0.5 block font-display text-[1.05rem] font-semibold leading-snug text-ink">{g.title}</span>
-                  {g.note && <span className="mt-1 block text-[0.78rem] leading-snug text-ink-soft">{g.note}</span>}
-                </Link>
-                <ul className="mt-1 border-t border-line pt-1">
-                  {g.children.map((c) => (
-                    <li key={c.to}>
-                      <Link to={c.to} className="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface hover:text-brand-700 dark:hover:text-gold-400">
-                        {c.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
+            <div className="h-1 bg-gradient-to-r from-gold-500 via-sky-brand to-emerald-500" aria-hidden />
+            {/* Subgrid keeps headers, dividers and buttons on the same lines across all columns */}
+            <div className="grid grid-cols-3 grid-rows-[auto_1fr] gap-x-3 p-3">
+              {item.groups.map((g, i) => {
+                const a = groupAccents[i % groupAccents.length];
+                const links = g.children.filter((c) => !c.to.startsWith('/book-session'));
+                const book = g.children.find((c) => c.to.startsWith('/book-session'));
+                return (
+                  <div key={g.title} className="group/col row-span-2 grid grid-rows-subgrid overflow-hidden rounded-xl bg-muted/60 transition-colors hover:bg-muted">
+                    <Link to={g.to} className="relative block px-4 pb-3 pt-4">
+                      <span className={cx('absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r opacity-70 transition-opacity group-hover/col:opacity-100', a.bar)} aria-hidden />
+                      <span className="flex items-center gap-2.5">
+                        <span className={cx('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 group-hover/col:scale-110', a.chip)}>
+                          <a.Icon className="h-4 w-4" aria-hidden />
+                        </span>
+                        <span className={cx('text-[0.68rem] font-bold uppercase tracking-[0.12em]', a.kicker)}>{g.kicker}</span>
+                      </span>
+                      <span className="mt-3 block font-display text-[1.08rem] font-semibold leading-tight text-ink">{g.title}</span>
+                      {g.note && <span className="mt-1.5 block text-[0.78rem] leading-snug text-ink-soft">{g.note}</span>}
+                    </Link>
+                    <div className="flex flex-col border-t border-line px-2 pb-2 pt-1.5">
+                      <ul className="mb-3">
+                        {links.map((c) => (
+                          <li key={c.to}>
+                            <Link to={c.to} className={cx('group/link flex items-center justify-between rounded-lg px-2 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface', a.hover)}>
+                              {c.label}
+                              <FiArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100" aria-hidden />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      {book && (
+                        <Link to={book.to} className={cx('mt-auto flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold shadow-sm transition-colors', a.book)}>
+                          <FiCalendar className="h-4 w-4" aria-hidden />
+                          {book.label}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ) : (
         <ul className="rounded-2xl border border-line bg-surface p-2 shadow-lift">
@@ -268,6 +327,7 @@ const MobileMenu = ({ site, open, onClose }) => {
                   <span className="flex items-center gap-2.5">
                     {item.highlight && <LiveDot />}
                     {item.label}
+                    {item.highlight && <span className="rounded-full bg-gradient-to-r from-gold-500 via-sky-brand to-emerald-500 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-brand-950">3 labs</span>}
                   </span>
                   <FiChevronDown className={cx('h-4 w-4 transition-transform', expanded === item.label && 'rotate-180')} />
                 </button>
