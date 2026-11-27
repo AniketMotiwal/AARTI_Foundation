@@ -108,6 +108,7 @@ export const navigation = [
       { label: 'About AARTI', to: '/about', note: 'Vision, mission and objectives' },
       { label: 'Board & Leadership', to: '/team', note: 'The people steering AARTI' },
       { label: 'Our Journey', to: '/about#journey', note: 'From 110 applications to 4 accelerated ventures' },
+      { label: 'Projects', to: '/projects', note: 'Industrial R&D and activities' },
     ],
   },
   {
@@ -135,8 +136,8 @@ export const navigation = [
       { label: 'Networking', to: '/focus/networking' },
     ],
   },
-  { label: 'Projects', to: '/projects' },
-  { label: 'iFactory', to: '/cpm/ifactory/activities', highlight: true },
+  { label: 'iFactory', to: '/cpm/ifactory/activities', highlight: true, note: 'Intelligent Factory', badge: 'Activities' },
+  { label: 'Industrial Automation', to: '/cpm/industrial-automation', highlight: true, note: 'OMRON lab', badge: 'Lab', noDot: true },
   {
     label: 'Opportunities',
     children: [

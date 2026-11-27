@@ -102,7 +102,7 @@ const navItemClass = (active) =>
 // Highlighted top-level tab (e.g. iFactory) — gold pill with a live dot.
 const highlightClass = (active) =>
   cx(
-    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.9rem] font-semibold transition-colors xl:px-2.5 xl:text-[0.86rem] 2xl:gap-2',
+    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.9rem] font-semibold transition-colors xl:gap-1 xl:px-2 xl:text-[0.86rem]',
     active
       ? 'border-gold-500 bg-gold-500 text-brand-950'
       : 'border-gold-500/60 bg-gold-50 text-brand-800 hover:bg-gold-100 dark:bg-gold-500/10 dark:text-gold-300 dark:hover:bg-gold-500/20'
@@ -223,7 +223,7 @@ const MobileMenu = ({ site, open, onClose }) => {
               >
                 {item.highlight && <LiveDot />}
                 {item.label}
-                {item.highlight && <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-gold-700 dark:text-gold-400">Activities</span>}
+                {item.badge && <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-gold-700 dark:text-gold-400">{item.badge}</span>}
               </Link>
             ) : (
               <div key={item.label}>
@@ -300,7 +300,7 @@ const SiteHeader = ({ site }) => {
         <Container className="flex h-[4.25rem] items-center justify-between gap-4 sm:h-20 lg:h-[5.5rem]">
           <BrandLockup brand={site.brand} collapseLg />
 
-          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Main" className="hidden items-center lg:flex">
             {site.nav.map((item) =>
               item.children ? (
                 <DesktopDropdown key={item.label} item={item} active={isGroupActive(item, pathname)} />
@@ -310,7 +310,7 @@ const SiteHeader = ({ site }) => {
                   to={item.to}
                   className={item.highlight ? highlightClass(isGroupActive(item, pathname)) : navItemClass(isGroupActive(item, pathname))}
                 >
-                  {item.highlight && <LiveDot />}
+                  {item.highlight && !item.noDot && <LiveDot />}
                   {item.label}
                 </Link>
               )
@@ -323,7 +323,7 @@ const SiteHeader = ({ site }) => {
               to={site.cta.to}
               className="hidden whitespace-nowrap rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-600 dark:bg-gold-500 dark:text-brand-950 dark:hover:bg-gold-400 xl:inline-flex"
             >
-              {site.cta.label}
+              {site.cta.short || site.cta.label}
             </Link>
             <button
               type="button"

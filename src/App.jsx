@@ -36,6 +36,7 @@ const CpmAbout = named(cpmPages, 'CpmAbout');
 const CpmFacilities = named(cpmPages, 'CpmFacilities');
 const CpmIFactory = named(cpmPages, 'CpmIFactory');
 const CpmIFactoryActivities = named(() => import('./site/cpm/IFactoryActivities'), 'CpmIFactoryActivities');
+const CpmIndustrialAutomation = named(() => import('./site/cpm/IndustrialAutomation'), 'CpmIndustrialAutomation');
 
 // RSVC microsite
 const rsvcPages = () => import('./site/rsvc/RsvcPages');
@@ -71,6 +72,7 @@ const mainRedirects = {
 
 const cpmRedirects = {
   '/cpm/Introduction': '/cpm/about',
+  '/cpm/automation': '/cpm/industrial-automation',
   '/cpm/vision': '/cpm/about#vision',
   '/cpm/Objective': '/cpm/about#objectives',
   '/cpm/Global': '/cpm/about#global',
@@ -124,6 +126,7 @@ const AppRoutes = () => (
         <Route path="facilities" element={<CpmFacilities />} />
         <Route path="ifactory" element={<CpmIFactory />} />
         <Route path="ifactory/activities" element={<CpmIFactoryActivities />} />
+        <Route path="industrial-automation" element={<CpmIndustrialAutomation />} />
         {redirectRoutes(cpmRedirects)}
         <Route path="*" element={<NotFound />} />
       </Route>

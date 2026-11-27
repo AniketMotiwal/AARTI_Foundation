@@ -10,7 +10,7 @@ const files = import.meta.glob('../assets/site/visits/*/*.webp', { eager: true, 
 
 export const labs = [
   { id: 'ifactory', name: 'iFactory', to: '/cpm/ifactory' },
-  { id: 'industrial-automation', name: 'Industrial Automation Lab' },
+  { id: 'industrial-automation', name: 'Industrial Automation Lab', to: '/cpm/industrial-automation' },
   { id: 'ev-lab', name: 'EV Lab', to: '/ev-lab' },
 ];
 

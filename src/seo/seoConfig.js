@@ -146,6 +146,12 @@ const seoRoutes = {
       'iFactory at IIT Roorkee — the Ministry of Heavy Industries funded Smart Factory Emulation Platform at CPM: IoT, data, AI/ML and cybersecurity on a working line, with visits and training for students, industry and defence.',
     keywords: `${cpmKeywords}, iFactory IIT Roorkee, smart factory IIT Roorkee, Industry 4.0 training`,
   },
+  '/cpm/industrial-automation': {
+    title: 'Industrial Automation Lab (OMRON) | CPM IIT Roorkee',
+    description:
+      'Industrial Automation Lab at CPM, IIT Roorkee — hands-on training in PLC programming, SCADA and HMI, sensors, drives and industrial networking with OMRON automation technology.',
+    keywords: `${cpmKeywords}, industrial automation lab IIT Roorkee, PLC training, SCADA HMI training, OMRON lab IIT Roorkee`,
+  },
   '/cpm/ifactory/activities': {
     title: 'iFactory Activities & Monthly Reports | Trainings, Visits | CPM IIT Roorkee',
     description:

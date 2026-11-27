@@ -8,7 +8,7 @@ export const mainSite = {
   id: 'aarti',
   brand: { title: 'AARTI Foundation', subtitle: 'IIT Roorkee', to: '/' },
   nav: navigation,
-  cta: { label: 'Book a session', to: '/book-session' },
+  cta: { label: 'Book a session', short: 'Book now', to: '/book-session' },
   footerIntro:
     'Automotive and Allied Research and Technology Innovation — the industry accelerator of IIT Roorkee, set up as a Section 8 company under the Ministry of Heavy Industries Industry Accelerator programme.',
   footerColumns: [
@@ -60,12 +60,13 @@ export const cpmSite = {
     {
       label: 'iFactory',
       children: [
-        { label: 'About the iFactory', to: '/cpm/ifactory', note: 'The MHI-funded smart factory line' },
+        { label: 'About the iFactory', to: '/cpm/ifactory', note: 'Intelligent Factory — the MHI-funded smart factory line' },
         { label: 'Activities & reports', to: '/cpm/ifactory/activities', note: 'Monthly trainings, visits and photos' },
         { label: 'Upcoming sessions', to: '/cpm/ifactory/activities#upcoming' },
         { label: 'Book training / visit', to: '/book-session?lab=ifactory', note: 'Request a session for your group' },
       ],
     },
+    { label: 'Industrial Automation', to: '/cpm/industrial-automation' },
   ],
   cta: { label: 'Book a session', to: '/book-session?lab=ifactory' },
   footerIntro:
@@ -79,6 +80,7 @@ export const cpmSite = {
         { label: 'Facilities', to: '/cpm/facilities' },
         { label: 'iFactory', to: '/cpm/ifactory' },
         { label: 'iFactory activities', to: '/cpm/ifactory/activities' },
+        { label: 'Industrial Automation Lab', to: '/cpm/industrial-automation' },
       ],
     },
     centresGroup,
