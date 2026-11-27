@@ -2,7 +2,6 @@ import React from 'react';
 import { FiCheck } from 'react-icons/fi';
 import { CheckList, IconCard, LazyVideo, LogoStrip, MicroHero } from '../micro';
 import { Button, Container, PageHeader, Reveal, Section, SectionHeading, TextLink } from '../ui';
-import { org } from '../content';
 import { visitsFor } from '../visits';
 import VisitsSection from '../VisitsSection';
 import { latestReport, photosFor } from './ifactoryReports';
@@ -91,7 +90,7 @@ const IFactoryHero = () => {
           </h1>
           <p className="mt-6 max-w-xl animate-fade-in text-base leading-relaxed text-white/80 [animation-delay:160ms] sm:text-lg">{ifactoryPage.lead}</p>
           <div className="mt-9 flex animate-fade-in flex-wrap gap-3 [animation-delay:240ms]">
-            <Button to={`mailto:${org.email}?subject=${encodeURIComponent('iFactory visit / training request')}`} icon="external">
+            <Button to="/book-session?lab=ifactory&type=visit">
               Book a visit
             </Button>
             <Button to="#walkthrough" variant="ghostLight">
@@ -232,7 +231,7 @@ export const CpmIFactory = () => (
           <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Bring your team to the iFactory.</h2>
           <p className="mt-3 text-white/80">Institutions, industry and government teams can request a guided visit or a training session.</p>
         </div>
-        <Button to={`mailto:${org.email}?subject=${encodeURIComponent('iFactory visit / training request')}`} icon="external">
+        <Button to="/book-session?lab=ifactory&type=visit">
           Request a visit
         </Button>
       </div>

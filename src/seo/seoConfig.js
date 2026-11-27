@@ -70,6 +70,12 @@ const seoRoutes = {
       'Contact AARTI Foundation at IIT Roorkee — James Thomson Building, Roorkee, Uttarakhand. Industry partnerships and research enquiries.',
     keywords: `${baseKeywords}, contact AARTI IIT Roorkee`,
   },
+  '/book-session': {
+    title: 'Book a Training or Visit | iFactory & EV Lab | AARTI Foundation IIT Roorkee',
+    description:
+      'Book hands-on training or a guided visit at the Smart Factory & Industrial Automation Lab (iFactory) and the Electric Vehicle Lab at IIT Roorkee — for educational institutions and industrial partners.',
+    keywords: `${baseKeywords}, book lab visit IIT Roorkee, industrial automation training, Industry 4.0 training, smart factory training, EV training IIT Roorkee, PLC SCADA training, battery BMS training`,
+  },
   '/team': {
     title: 'Team | AARTI Foundation IIT Roorkee',
     description: 'Meet the AARTI Foundation team at IIT Roorkee.',

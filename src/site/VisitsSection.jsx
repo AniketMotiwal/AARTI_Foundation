@@ -56,7 +56,7 @@ const VisitsSection = ({ lab, tone = 'page', eyebrow = 'Visits & training', titl
         </div>
       )}
 
-      <Gallery key={lab || active} items={items} layout="masonry" />
+      <Gallery key={lab || active} items={items} layout="justified" />
 
       {!lab && activeLab?.to && (
         <TextLink to={activeLab.to} className="mt-8">

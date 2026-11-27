@@ -1,7 +1,7 @@
 // Converts the large source photos in src/assets into web-sized WebP files
 // under src/assets/site. Run with: npm run images
 import sharp from 'sharp';
-import { mkdir, readdir, stat } from 'node:fs/promises';
+import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const SRC = 'src/assets';
@@ -120,14 +120,20 @@ for (const lab of await readdir(path.join(SRC, 'visits'))) {
 
 let before = 0;
 let after = 0;
+// Pixel sizes of the visit photos, so galleries can lay them out without cropping.
+const visitSizes = {};
+
 for (const [file, name, width] of jobs) {
   const input = path.join(SRC, file);
   const output = path.join(OUT, `${name}.webp`);
-  await sharp(input)
+  const info = await sharp(input)
     .rotate()
     .resize({ width, withoutEnlargement: true })
     .webp({ quality: 74, effort: 5 })
     .toFile(output);
+  if (name.startsWith(`visits${path.sep}`)) {
+    visitSizes[name.slice(`visits${path.sep}`.length).split(path.sep).join('/')] = [info.width, info.height];
+  }
   const a = (await stat(input)).size;
   const b = (await stat(output)).size;
   before += a;
@@ -193,3 +199,6 @@ for (const [file, name, width] of logos) {
 }
 
 console.log(`\nTotal:${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`);
+
+await writeFile('src/site/visits-sizes.json', `${JSON.stringify(visitSizes, null, 2)}\n`);
+console.log(`src/site/visits-sizes.json (${Object.keys(visitSizes).length} photos)`);

@@ -18,8 +18,8 @@ const EvLab = () => (
       actions={
         <>
           <Button to="#facilities">Explore the lab</Button>
-          <Button to="/contact" variant="ghostLight">
-            Train with us
+          <Button to="/book-session?lab=ev&type=training" variant="ghostLight">
+            Book training / visit
           </Button>
         </>
       }
@@ -118,9 +118,9 @@ const EvLab = () => (
       <SectionHeading eyebrow="Photo gallery" title="Inside the EV Lab" lead="Tap any photo to view it full screen." />
       <Gallery items={evGallery} />
       <div className="mt-12">
-        <CheckList items={['Training for students, researchers and industry professionals — write to us to schedule a batch or a lab visit.']} />
-        <Button to="/contact" variant="navy" className="mt-6">
-          Enquire about training
+        <CheckList items={['Training for students, researchers and industry professionals — book a training batch or a lab visit online.']} />
+        <Button to="/book-session?lab=ev" variant="navy" className="mt-6">
+          Book a session
         </Button>
       </div>
     </Section>

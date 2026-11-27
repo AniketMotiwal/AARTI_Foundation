@@ -14,11 +14,10 @@ import {
 } from 'react-icons/fi';
 import { Lightbox } from '../home/HomeSections';
 import { Button, CountUp, PageHeader, Reveal, Section, SectionHeading, cx, formatDate } from '../ui';
-import { org } from '../content';
 import { cpmHome } from './content';
 import { latestReport, photosFor, reports, totals, upcoming } from './ifactoryReports';
 
-const requestLink = `mailto:${org.email}?subject=${encodeURIComponent('iFactory visit / training request')}`;
+const requestLink = '/book-session?lab=ifactory';
 
 const statDefs = [
   { key: 'trainings', label: 'Training sessions', icon: FiBookOpen },
@@ -274,7 +273,7 @@ const Upcoming = () => (
             </p>
           </div>
         </div>
-        <Button to={requestLink} variant="navy" icon="external">
+        <Button to={requestLink} variant="navy">
           Book a session
         </Button>
       </div>
@@ -389,7 +388,7 @@ export const CpmIFactoryActivities = () => {
             <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Bring your team to the iFactory.</h2>
             <p className="mt-3 text-white/80">Colleges, industry and government teams can request a guided visit, a hands-on training session or a maturity assessment.</p>
           </div>
-          <Button to={requestLink} icon="external">
+          <Button to={requestLink}>
             Request a visit
           </Button>
         </div>

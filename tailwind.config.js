@@ -61,6 +61,8 @@ export default {
       },
       animation: {
         'logo-scroll': 'logo-scroll 45s linear infinite',
+        ticker: 'logo-scroll 60s linear infinite',
+        'dash-flow': 'dash-flow 1.6s linear infinite',
         'fade-in': 'fade-in 0.6s ease-out both',
         'loading-bar': 'loading-bar 1.1s ease-in-out infinite',
         'hero-zoom': 'hero-zoom 9s ease-out both',
@@ -73,6 +75,9 @@ export default {
         'logo-scroll': {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
+        },
+        'dash-flow': {
+          to: { strokeDashoffset: '-4' },
         },
         'fade-in': {
           from: { opacity: '0', transform: 'translateY(8px)' },

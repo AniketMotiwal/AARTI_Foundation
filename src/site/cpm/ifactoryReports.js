@@ -82,10 +82,10 @@ export const reports = [
       {
         id: 'nov-navnera',
         date: '2026-11-18',
-        org: 'Navnera',
-        people: ['Vinay Chandwani'],
+        org: 'Rajasthan Water Grid Corporation Limited (RWGCL), Govt. of Rajasthan',
+        people: ['Dr. Vinay Chandwani — General Manager (Technical)'],
         participants: 2,
-        sector: 'Industry',
+        sector: 'Government',
         drive: drive('1OX6sNUt6K2SnyPwuj0Adu0UFpqwnmu5i'),
       },
       {

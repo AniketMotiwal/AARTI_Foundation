@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { FiArrowUp } from 'react-icons/fi';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import NoticeTicker from './NoticeTicker';
 import { cx } from '../ui';
 import { mainSite } from '../sites';
 
@@ -46,6 +47,7 @@ const SiteLayout = ({ site = mainSite }) => (
       Skip to content
     </a>
     <SiteHeader site={site} />
+    {site.id === 'aarti' && <NoticeTicker />}
     <main id="main" className="flex-1">
       <Suspense fallback={<PageLoading />}>
         <Outlet />

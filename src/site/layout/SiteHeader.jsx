@@ -7,7 +7,6 @@ import { useDarkMode } from '../../context/DarkModeContext';
 import { org } from '../content';
 import { Container, cx } from '../ui';
 import aartiLogo from '../../assets/site/logo-aarti.webp';
-import iitLogo from '../../assets/site/logo-iitr.webp';
 
 const splitTo = (to) => {
   const [path, hash] = to.split('#');
@@ -46,11 +45,7 @@ const logoTile = (invert) =>
 
 export const BrandLockup = ({ brand, invert = false, compact = false }) => (
   <Link to={brand.to} className="flex min-w-0 items-center gap-3 sm:gap-4" aria-label={compact ? `${brand.title} — home` : undefined}>
-    <span className="flex shrink-0 items-center gap-2 sm:gap-3">
-      <img src={iitLogo} alt="" width="60" height="60" className={logoTile(invert)} />
-      <span className={cx('h-10 w-px sm:h-12', invert ? 'bg-white/20' : 'bg-line')} aria-hidden />
-      <img src={aartiLogo} alt="" width="60" height="60" className={logoTile(invert)} />
-    </span>
+    <img src={aartiLogo} alt="" width="60" height="60" className={logoTile(invert)} />
     {!compact && (
       <span className="min-w-0 leading-tight">
         <span className={cx('block whitespace-nowrap font-display text-base font-semibold tracking-tight min-[400px]:text-lg sm:text-xl', invert ? 'text-white' : 'text-ink')}>

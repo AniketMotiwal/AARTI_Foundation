@@ -16,6 +16,7 @@ import {
 import {
   about,
   backers,
+  board,
   centres,
   cohorts,
   focusAreas,
@@ -28,6 +29,7 @@ import {
   rfp,
   rsvcSpotlight,
   technologies,
+  management,
 } from '../content';
 import { Button, Container, Reveal, Section, SectionHeading, Tag, TextLink, cx } from '../ui';
 
@@ -36,7 +38,7 @@ const focusIcons = { zap: FiZap, trending: FiTrendingUp, users: FiUsers, layers:
 /* ---------------------------------------------------------------- */
 
 export const Intro = () => (
-  <Section className="!pt-20 sm:!pt-28">
+  <Section>
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <Reveal className="lg:col-span-7">
         <p className="eyebrow mb-4">Who we are</p>
@@ -170,7 +172,7 @@ export const Highlights = () => {
   return (
     <Section tone="muted">
       <SectionHeading
-        eyebrow="Recent highlights"
+        eyebrow="News & highlights"
         title="What’s new at AARTI"
         action={<Button to="/projects" variant="outline" size="sm">All projects &amp; activities</Button>}
       />
@@ -439,12 +441,44 @@ export const Lightbox = ({ items, index, onClose, onStep }) => {
 
 /**
  * Photo grid with a full-screen lightbox. Items: { src, caption, wide? }
- * layout="mosaic" fills fixed tiles (crops edges); layout="masonry" keeps every photo uncropped.
+ * layout="mosaic" fills fixed tiles (crops edges); layout="masonry" keeps every photo uncropped;
+ * layout="justified" lays photos in full-width rows of equal height, uncropped (needs width/height).
  */
 export const Gallery = ({ items, layout = 'mosaic' }) => {
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((d) => setOpen((i) => (i + d + items.length) % items.length), [items.length]);
+
+  if (layout === 'justified') {
+    // Each photo grows in proportion to its aspect ratio, so every row fills the width
+    // at a common height and nothing is cropped.
+    return (
+      <>
+        <div className="flex flex-wrap gap-3 sm:gap-4">
+          {items.map((m, i) => {
+            const ratio = m.width / m.height;
+            return (
+              <button
+                key={m.src}
+                type="button"
+                onClick={() => setOpen(i)}
+                style={{ flexGrow: ratio, flexBasis: `calc(${ratio} * var(--row-h))`, aspectRatio: `${m.width} / ${m.height}` }}
+                className="group relative min-w-0 overflow-hidden rounded-2xl bg-muted text-left [--row-h:7.5rem] sm:[--row-h:11rem] lg:[--row-h:15rem]"
+                aria-label={`Open photo: ${m.caption}`}
+              >
+                <img src={m.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-brand-950/85 to-transparent p-2.5 pt-10 sm:p-4 sm:pt-12">
+                  <span className="text-[0.7rem] font-medium leading-snug text-white sm:text-sm">{m.caption}</span>
+                  <FiMaximize2 className="h-4 w-4 shrink-0 text-white/70 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {open !== null && <Lightbox items={items} index={open} onClose={close} onStep={step} />}
+      </>
+    );
+  }
 
   if (layout === 'masonry') {
     return (
@@ -570,3 +604,31 @@ export const CallToAction = () => (
     </Reveal>
   </Section>
 );
+
+/* ---------------------------------------------------------------- */
+
+export const Leadership = () => {
+  const people = [...board, ...management];
+  return (
+    <Section tone="surface">
+      <SectionHeading
+        eyebrow="Leadership"
+        title="Guided by IIT Roorkee and ICAT leadership"
+        action={<Button to="/team" variant="outline" size="sm">Meet the board</Button>}
+      />
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+        {people.map((p, i) => (
+          <Reveal as="li" key={p.name} delay={i * 50}>
+            <Link to="/team" className="group block text-center">
+              <span className="mx-auto block aspect-square w-full max-w-[11rem] overflow-hidden rounded-full bg-paper ring-1 ring-line transition-shadow group-hover:ring-2 group-hover:ring-gold-500">
+                <img src={p.img} alt={`Portrait of ${p.name}`} loading="lazy" className="h-full w-full object-cover object-top" />
+              </span>
+              <span className="mt-4 block font-display text-base font-semibold leading-snug text-ink">{p.name}</span>
+              <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-gold-700 dark:text-gold-400">{p.role}</span>
+            </Link>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+};

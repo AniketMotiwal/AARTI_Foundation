@@ -73,7 +73,6 @@ const tile = async (src, size) => {
 };
 
 await mkdir(OUT, { recursive: true });
-const iit = await tile('src/assets/site/logo-iitr.webp', 104);
 const aarti = await tile('src/assets/site/logo-aarti.webp', 104);
 
 for (const card of cards) {
@@ -81,8 +80,7 @@ for (const card of cards) {
     .resize(W, H, { fit: 'cover', position: 'right' })
     .composite([
       { input: Buffer.from(overlay(card)), top: 0, left: 0 },
-      { input: iit, top: 72, left: 72 },
-      { input: aarti, top: 72, left: 192 },
+      { input: aarti, top: 72, left: 72 },
     ])
     .jpeg({ quality: 84, mozjpeg: true })
     .toFile(`${OUT}/${card.file}.jpg`);

@@ -10,10 +10,12 @@ const named = (loader, name) => lazy(() => loader().then((m) => ({ default: m[na
 
 // AARTI main website
 const Home = lazy(() => import('./site/pages/Home'));
+const HomeInstitutional = lazy(() => import('./site/pages/HomeInstitutional'));
 const About = lazy(() => import('./site/pages/About'));
 const Team = lazy(() => import('./site/pages/Team'));
 const Projects = lazy(() => import('./site/pages/Projects'));
 const Contact = lazy(() => import('./site/pages/Contact'));
+const BookSession = lazy(() => import('./site/pages/BookSession'));
 const Technology = lazy(() => import('./site/pages/Technology'));
 const NotFound = lazy(() => import('./site/pages/NotFound'));
 const opportunities = () => import('./site/pages/Opportunities');
@@ -49,6 +51,7 @@ const mainRedirects = {
   '/iFactory': '/cpm/ifactory',
   '/Teams': '/team',
   '/ContactUs': '/contact',
+  '/book': '/book-session',
   '/WorkWithUs': '/careers',
   '/Callforbid': '/tenders',
   '/Multiskilling': '/ev-lab',
@@ -95,12 +98,14 @@ const AppRoutes = () => (
       {/* AARTI main website */}
       <Route element={<SiteLayout site={mainSite} />}>
         <Route index element={<Home />} />
+        <Route path="institutional" element={<HomeInstitutional />} />
         <Route path="about" element={<About />} />
         <Route path="team" element={<Team />} />
         <Route path="projects" element={<Projects />} />
         <Route path="tenders" element={<Tenders />} />
         <Route path="careers" element={<Careers />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="book-session" element={<BookSession />} />
         <Route path="ev-lab" element={<EvLab />} />
         <Route path="focus/e-mobility" element={<EMobility />} />
         <Route path="focus/economic-growth" element={<EconomicGrowth />} />

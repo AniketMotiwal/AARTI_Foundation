@@ -2,6 +2,7 @@
 // Edit text, dates and links here — components only handle layout.
 
 import heroIitr from '../assets/site/hero-iitr.webp';
+import visitDistinguished from '../assets/site/visits/ifactory/01-distinguished-visitors.webp';
 import heroDrone from '../assets/site/hero-drone-training.webp';
 import heroEvLab from '../assets/site/hero-ev-lab.webp';
 import heroWorkbench from '../assets/site/hero-ev-workbench.webp';
@@ -134,6 +135,7 @@ export const navigation = [
     children: [
       { label: 'Tenders', to: '/tenders', note: 'Calls for bids and procurement notices' },
       { label: 'Careers', to: '/careers', note: 'Open positions and advertisements' },
+      { label: 'Contact us', to: '/contact', note: 'Partnerships and general enquiries' },
     ],
   },
 ];
@@ -268,6 +270,24 @@ export const highlights = [
     title: 'Capacity building courses launched',
     text: 'A four-day workshop on green hydrogen and a drone course on agriculture for farmers and school students.',
   },
+];
+
+// Running "Latest" ticker under the header. Open jobs and tenders are added
+// automatically in front of these (see latestNotices in site/notices.js).
+export const notices = [
+  { text: 'Capacity building for 200+ young women in emerging technology — 17–20 March 2026', to: '/projects#activities' },
+  { text: 'RuTAGe Smart Village Centre wins first prize at the NSE Social Stock Exchange', to: '/Rsvc' },
+  { text: 'AARTI approved by DGCA as a Remote Pilot Training Organisation', to: '/about#recognition' },
+  { text: 'Patent filed for a compact LED driver developed with Hella India', to: '/projects' },
+  { text: 'iFactory at IIT Roorkee — open for institutional visits and training', to: '/cpm/ifactory#visits' },
+];
+
+// Official links shown in the footer.
+export const officialLinks = [
+  { label: 'IIT Roorkee', to: 'https://iitr.ac.in/' },
+  { label: 'Ministry of Heavy Industries', to: 'https://heavyindustries.gov.in/' },
+  { label: 'ICAT', to: 'https://icat.in/' },
+  { label: 'SRIC, IIT Roorkee', to: 'https://sric.iitr.ac.in/' },
 ];
 
 export const journey = [
@@ -463,6 +483,25 @@ export const partners = [
 /* About                                                               */
 /* ------------------------------------------------------------------ */
 
+// Photo and short framing line for each tab of the home page Values / Vision / Mission section.
+export const purposeTabs = {
+  values: {
+    image: womenCapacity,
+    imageAlt: 'Young women at a capacity-building programme at IIT Roorkee',
+    lead: 'The principles behind every programme, partnership and project at AARTI.',
+  },
+  vision: {
+    image: heroIitr,
+    imageAlt: 'Main Building, IIT Roorkee',
+    lead: 'Where we want Indian innovation to be.',
+  },
+  mission: {
+    image: visitDistinguished,
+    imageAlt: 'Distinguished visitors at the iFactory, IIT Roorkee',
+    lead: 'What we do, every day, to get there.',
+  },
+};
+
 export const about = {
   intro: [
     'AARTI — Automotive and Allied Research and Technology Innovation — is a Section 8 company set up by IIT Roorkee as an industry accelerator under the Ministry of Heavy Industries, with ICAT as co-host.',
@@ -654,3 +693,39 @@ export const jobs = [
 ];
 
 export const evLabImage = evLabCollage;
+
+/* ------------------------------------------------------------------ */
+/* Institutional home page (/institutional)                            */
+/* ------------------------------------------------------------------ */
+
+// News & Events cards. `image` is optional — cards without one show a branded tile.
+export const newsEvents = [
+  { tag: 'Outreach', date: '17–20 March 2026', title: 'Capacity building for 200+ young women in emerging technology', image: womenCapacity, to: '/projects#activities' },
+  { tag: 'Recognition', title: 'RSVC wins first prize at the NSE Social Stock Exchange', image: momentNse, to: '/Rsvc' },
+  { tag: 'Visit', title: 'Distinguished visitors at the iFactory, IIT Roorkee', image: visitDistinguished, to: '/cpm/ifactory#visits' },
+  { tag: 'Regulatory', title: 'DGCA approval as a Remote Pilot Training Organisation', image: heroDrone, to: '/about#recognition' },
+  { tag: 'Industrial R&D', title: 'Patent filed for a compact LED driver with Hella India', image: hellaPrototype, to: '/projects' },
+  { tag: 'Training', date: '1–4 March 2025', title: 'Capacity building courses on green hydrogen and agri-drones', image: momentCourses, to: '/projects#activities' },
+  { tag: 'Conference', title: 'International Conference on Transforming Waste Management 2.0', image: intlConference, to: '/projects#activities' },
+  { tag: 'Brand & IP', title: 'AARTI and RuTAGe marks accepted in the Trademark Journal', to: '/about#recognition' },
+];
+
+// Stakeholders arranged around AARTI in the ecosystem diagram.
+export const ecosystem = [
+  { label: 'IIT Roorkee researchers', icon: 'book' },
+  { label: 'Start-ups', icon: 'trending' },
+  { label: 'Industry & MSMEs', icon: 'tool' },
+  { label: 'Ministry of Heavy Industries', icon: 'flag' },
+  { label: 'ICAT', icon: 'shield' },
+  { label: 'Villages & RSVC', icon: 'home' },
+  { label: 'Students & skilling', icon: 'users' },
+  { label: 'Global partners', icon: 'globe' },
+];
+
+// Centre tiles in the institutional hero and the centres section.
+export const centreTiles = [
+  { code: 'CPM', name: 'Centre for Precision Manufacturing', to: '/cpm', image: momentEvOpening },
+  { code: 'iFactory', name: 'Smart Factory Emulation Platform', to: '/cpm/ifactory', image: visitDistinguished },
+  { code: 'RSVC', name: 'RuTAGe Smart Village Centre', to: '/Rsvc', image: rsvcTeam },
+  { code: 'EV Lab', name: 'Electric Vehicle Multiskilling Lab', to: '/ev-lab', image: momentEvDemo },
+];

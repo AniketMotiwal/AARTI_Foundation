@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FiAward, FiBriefcase, FiPause, FiPlay, FiSend } from 'react-icons/fi';
-import { heroSlides, impactStats } from '../content';
+import { backers, heroSlides, impactStats } from '../content';
 import { Button, Container, CountUp, cx } from '../ui';
 
 const SLIDE_MS = 7000;
@@ -9,6 +9,25 @@ const WORD_MS = 2800;
 // Last line of the headline cycles through what AARTI turns research into.
 const outcomes = ['Indian industry.', 'new start-ups.', 'smart villages.', 'skilled talent.'];
 
+// Government and industry bodies behind AARTI, shown in the hero (IIT Roorkee mark intentionally omitted).
+const supporters = backers.filter((b) => b.name !== 'IIT Roorkee');
+
+const SupportedBy = ({ className }) => (
+  <div className={cx('flex items-center gap-4 rounded-2xl bg-paper px-4 py-3 shadow-lift', className)}>
+    <span className="text-[0.62rem] font-semibold uppercase leading-tight tracking-[0.14em] text-ink-soft">
+      Supported
+      <br />
+      by
+    </span>
+    {supporters.map((b, i) => (
+      <React.Fragment key={b.name}>
+        {i > 0 && <span className="h-10 w-px bg-line" aria-hidden />}
+        <img src={b.logo} alt={b.name} className="h-11 w-auto max-w-[9rem] object-contain" />
+      </React.Fragment>
+    ))}
+  </div>
+);
+
 // Recognitions shown as badges under the call-to-action buttons.
 const badges = [
   { icon: FiAward, label: 'First prize', text: 'NSE Social Stock Exchange' },
@@ -16,7 +35,7 @@ const badges = [
   { icon: FiSend, label: 'DGCA', text: 'Approved RPTO' },
 ];
 
-const usePrefersReducedMotion = () => {
+export const usePrefersReducedMotion = () => {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -132,7 +151,8 @@ const Hero = () => {
         />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-brand-950 to-transparent" aria-hidden />
 
-        <Container className="flex min-h-[660px] flex-col justify-center pb-40 pt-16 sm:min-h-[720px] lg:min-h-[min(90vh,860px)] lg:pb-44">
+        <Container className="relative flex min-h-[660px] flex-col justify-center pb-40 pt-16 sm:min-h-[720px] lg:min-h-[min(90vh,860px)] lg:pb-44">
+          <SupportedBy className="absolute right-4 top-8 hidden animate-fade-in sm:right-6 lg:right-8 lg:flex" />
           <p className="mb-7 inline-flex w-fit animate-fade-in items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.07] py-1.5 pl-2 pr-4 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-gold-300 sm:text-xs sm:tracking-[0.16em] backdrop-blur-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-60 motion-reduce:hidden" />
@@ -176,6 +196,7 @@ const Hero = () => {
               </li>
             ))}
           </ul>
+          <SupportedBy className="mt-6 w-fit animate-fade-in [animation-delay:400ms] lg:hidden" />
         </Container>
 
         {/* Slide caption, progress and scroll cue */}
@@ -218,27 +239,30 @@ const Hero = () => {
         </Container>
       </section>
 
-      <Container className="relative z-10 -mt-16 lg:-mt-20">
-        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface shadow-lift lg:grid-cols-4">
-          {impactStats.map((s, i) => (
-            <div
-              key={s.label}
-              className={cx(
-                'group relative flex flex-col gap-2 p-5 transition-colors sm:p-7',
-                i % 2 === 1 && 'border-l border-line',
-                i > 1 && 'border-t border-line lg:border-t-0',
-                i === 2 && 'lg:border-l'
-              )}
-            >
-              <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-gold-500 to-sky-brand transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
-              <dt className="order-2 text-[0.82rem] leading-snug text-ink-soft sm:text-sm">{s.label}</dt>
-              <dd className="order-1 font-display text-4xl font-semibold text-brand-700 dark:text-gold-400 sm:text-5xl">
-                <CountUp value={s.value} suffix={s.suffix} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
+      {/* Muted backdrop so the stats card blends into the News section below */}
+      <div className="flow-root bg-muted">
+        <Container className="relative z-10 -mt-16 lg:-mt-20">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface shadow-lift lg:grid-cols-4">
+            {impactStats.map((s, i) => (
+              <div
+                key={s.label}
+                className={cx(
+                  'group relative flex flex-col gap-2 p-5 transition-colors sm:p-7',
+                  i % 2 === 1 && 'border-l border-line',
+                  i > 1 && 'border-t border-line lg:border-t-0',
+                  i === 2 && 'lg:border-l'
+                )}
+              >
+                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-gold-500 to-sky-brand transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
+                <dt className="order-2 text-[0.82rem] leading-snug text-ink-soft sm:text-sm">{s.label}</dt>
+                <dd className="order-1 font-display text-4xl font-semibold text-brand-700 dark:text-gold-400 sm:text-5xl">
+                  <CountUp value={s.value} suffix={s.suffix} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </div>
     </>
   );
 };

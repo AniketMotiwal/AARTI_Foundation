@@ -12,6 +12,8 @@ export default defineConfig({
   assetsInclude: ['**/*.JPG'], // Add this line to handle .JPG files
   server: {
     port: 3000, // Specify the port you want to use
+    // Build output folders change during builds/deploys; don't trigger dev reloads
+    watch: { ignored: ['**/.vercel/**', '**/dist/**'] },
   },
   base: '/',
   build: {
