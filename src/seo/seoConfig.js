@@ -71,9 +71,9 @@ const seoRoutes = {
     keywords: `${baseKeywords}, contact AARTI IIT Roorkee`,
   },
   '/book-session': {
-    title: 'Book a Training or Visit | iFactory & EV Lab | AARTI Foundation IIT Roorkee',
+    title: 'Book a Training or Visit | AARTI Foundation Labs, IIT Roorkee',
     description:
-      'Book hands-on training or a guided visit at the Smart Factory & Industrial Automation Lab (iFactory) and the Electric Vehicle Lab at IIT Roorkee — for educational institutions and industrial partners.',
+      'Book hands-on training or a guided visit at the Industrial Automation Lab, Intelligent Factory (iFactory) and Electric Vehicle Lab at IIT Roorkee — for educational institutions and industry partners.',
     keywords: `${baseKeywords}, book lab visit IIT Roorkee, industrial automation training, Industry 4.0 training, smart factory training, EV training IIT Roorkee, PLC SCADA training, battery BMS training`,
   },
   '/team': {

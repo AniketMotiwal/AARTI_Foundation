@@ -43,11 +43,11 @@ const logoTile = (invert) =>
     invert ? 'rounded-xl bg-paper p-1' : 'dark:rounded-xl dark:bg-paper dark:p-1'
   );
 
-export const BrandLockup = ({ brand, invert = false, compact = false }) => (
+export const BrandLockup = ({ brand, invert = false, compact = false, collapseLg = false }) => (
   <Link to={brand.to} className="flex min-w-0 items-center gap-3 sm:gap-4" aria-label={compact ? `${brand.title} — home` : undefined}>
     <img src={aartiLogo} alt="" width="60" height="60" className={logoTile(invert)} />
     {!compact && (
-      <span className="min-w-0 leading-tight">
+      <span className={cx('min-w-0 leading-tight', collapseLg && 'lg:hidden xl:block')}>
         <span className={cx('block whitespace-nowrap font-display text-base font-semibold tracking-tight min-[400px]:text-lg sm:text-xl', invert ? 'text-white' : 'text-ink')}>
           {brand.title}
         </span>
@@ -95,14 +95,14 @@ const UtilityBar = ({ site }) => (
 
 const navItemClass = (active) =>
   cx(
-    'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-3.5',
+    'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors xl:px-2 xl:text-[0.86rem]',
     active ? 'text-brand-700 dark:text-gold-400' : 'text-ink hover:bg-muted'
   );
 
 // Highlighted top-level tab (e.g. iFactory) — gold pill with a live dot.
 const highlightClass = (active) =>
   cx(
-    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.92rem] font-semibold transition-colors xl:gap-2 xl:px-3.5',
+    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[0.9rem] font-semibold transition-colors xl:px-2.5 xl:text-[0.86rem] 2xl:gap-2',
     active
       ? 'border-gold-500 bg-gold-500 text-brand-950'
       : 'border-gold-500/60 bg-gold-50 text-brand-800 hover:bg-gold-100 dark:bg-gold-500/10 dark:text-gold-300 dark:hover:bg-gold-500/20'
@@ -298,7 +298,7 @@ const SiteHeader = ({ site }) => {
         )}
       >
         <Container className="flex h-[4.25rem] items-center justify-between gap-4 sm:h-20 lg:h-[5.5rem]">
-          <BrandLockup brand={site.brand} />
+          <BrandLockup brand={site.brand} collapseLg />
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
             {site.nav.map((item) =>

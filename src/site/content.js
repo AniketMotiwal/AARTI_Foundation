@@ -115,7 +115,14 @@ export const navigation = [
     children: [
       { label: 'CPM', to: '/cpm', note: 'Centre for Precision Manufacturing' },
       { label: 'RSVC', to: '/Rsvc', note: 'RuTAGe Smart Village Centre' },
-      { label: 'EV Lab', to: '/ev-lab', note: 'Multiskilling lab for electric vehicles' },
+    ],
+  },
+  {
+    label: 'Multiskilling Lab',
+    children: [
+      { label: 'EV Lab', to: '/ev-lab', note: 'Electric Vehicle Multiskilling Lab' },
+      { label: 'Facilities', to: '/ev-lab#facilities', note: 'Battery, powertrain, charging and simulation set-ups' },
+      { label: 'Book EV training / visit', to: '/book-session?lab=ev', note: 'Request a session for your group' },
     ],
   },
   {
