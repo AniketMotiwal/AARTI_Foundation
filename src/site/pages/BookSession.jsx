@@ -318,9 +318,6 @@ const BookingForm = () => {
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">Booking form</h2>
           <p className="mt-0.5 text-sm text-ink-soft">Takes about 2 minutes · 4 quick steps</p>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden /> Free for institutions &amp; partners
-        </span>
       </div>
       <div className="space-y-7 p-5 sm:space-y-8 sm:p-10">
       <Step first n="1" title="Who are you?" hint="Are you from an educational institution or an industry partner?">

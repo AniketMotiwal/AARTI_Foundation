@@ -129,6 +129,7 @@ const Hero = () => {
               // eslint-disable-next-line react/no-unknown-property
               fetchpriority={i === 0 ? 'high' : 'low'}
               decoding={i === 0 ? 'sync' : 'async'}
+              style={slide.position ? { objectPosition: slide.position } : undefined}
               className={cx(
                 'absolute inset-0 -z-30 h-full w-full object-cover transition-opacity duration-[1400ms] ease-out',
                 i === index ? 'opacity-100' : 'opacity-0',

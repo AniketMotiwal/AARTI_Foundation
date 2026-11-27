@@ -2,6 +2,8 @@
 // Edit text, dates and links here — components only handle layout.
 
 import heroIitr from '../assets/site/hero-iitr.webp';
+import heroCii from '../assets/site/hero-cii-award.webp';
+import heroCiiSm from '../assets/site/hero-cii-award-sm.webp';
 import visitDistinguished from '../assets/site/visits/ifactory/01-distinguished-visitors.webp';
 import heroDrone from '../assets/site/hero-drone-training.webp';
 import heroEvLab from '../assets/site/hero-ev-lab.webp';
@@ -183,6 +185,12 @@ export const navigation = [
 /* ------------------------------------------------------------------ */
 
 export const heroSlides = [
+  {
+    src: heroCii,
+    srcSm: heroCiiSm,
+    caption: 'AARTI honoured at the CII Global Summit on Industry-Academia Partnership — 27 November 2026',
+    position: '60% 45%',
+  },
   { src: heroIitr, srcSm: heroIitrSm, caption: 'Main Building, IIT Roorkee' },
   { src: heroDrone, srcSm: heroDroneSm, caption: 'Agri-drone training for farmers and students' },
   { src: heroEvLab, srcSm: heroEvLabSm, caption: 'Electric Vehicle Multiskilling Lab' },
